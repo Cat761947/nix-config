@@ -100,6 +100,11 @@ sudo nix run --extra-experimental-features "nix-command flakes" \
 
 ### MacOS Settings
 
+#### Wi-Fi
+
+- Ask to join networks `Off`
+- Ask to join hotspots `Never`
+
 #### Battery
 
 - Charge Limit `80%`
