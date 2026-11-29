@@ -154,7 +154,7 @@ sudo nix run --extra-experimental-features "nix-command flakes" \
 #### Wallpaper
 
 - Wallpaper `Ventura (Dark)`
-- Start Screen Saver `1 minute`
+- Start Screen Saver `5 minute`
 - Show large clock `On Screen Saver and Lock Screen`
 
 #### Notifications
@@ -164,7 +164,7 @@ sudo nix run --extra-experimental-features "nix-command flakes" \
 
 #### Lock Screen
 
-- Turn display off on batter when inactive `5 minutes`
+- Turn display off on battery when inactive `5 minutes`
 - Turn display off on power adapter when inactive `10 minutes`
 - Require password after screen saver begins `Immediately`
 
