@@ -1,5 +1,5 @@
 {
-  "$schema" : "https:\/\/schema.linearmouse.app\/0.12.0",
+  "$schema" : "https:\/\/schema.linearmouse.app\/0.13.0",
   "schemes" : [
     {
       "buttons" : {
@@ -19,37 +19,14 @@
                 "control"
               ]
             }
-          },
-          {
-            "action" : "mouse.wheel.scrollDown",
-            "trigger" : {
-              "input" : {
-                "wheel" : "down"
-              },
-              "modifiers" : [
-                "shift"
-              ]
-            }
-          },
-          {
-            "action" : "mouse.wheel.scrollUp",
-            "trigger" : {
-              "input" : {
-                "wheel" : "up"
-              },
-              "modifiers" : [
-                "shift"
-              ]
-            }
           }
-        ],
-        "universalBackForward" : true
+        ]
       },
       "if" : {
         "device" : {
           "category" : "mouse",
-          "productID" : "0xc548",
-          "productName" : "USB Receiver",
+          "productID" : "0xb034",
+          "serialNumber" : "8B9401F5",
           "vendorID" : "0x46d"
         }
       },
@@ -63,7 +40,21 @@
       },
       "scrolling" : {
         "acceleration" : 1,
-        "distance" : 4,
+        "distance" : "64px",
+        "modifiers" : {
+          "command" : {
+            "type" : "ignore"
+          },
+          "control" : {
+            "type" : "ignore"
+          },
+          "option" : {
+            "type" : "ignore"
+          },
+          "shift" : {
+            "type" : "ignore"
+          }
+        },
         "reverse" : true,
         "smoothed" : {
           "enabled" : false
