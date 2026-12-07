@@ -30,9 +30,6 @@
           "vendorID" : "0x46d"
         }
       },
-      "logitech" : {
-        "highResolutionWheel" : true
-      },
       "pointer" : {
         "acceleration" : 0.1015,
         "disableAcceleration" : true,
