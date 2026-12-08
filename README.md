@@ -168,6 +168,10 @@ sudo nix run --extra-experimental-features "nix-command flakes" \
 - Turn display off on power adapter when inactive `10 minutes`
 - Require password after screen saver begins `Immediately`
 
+#### Privacy & Security
+
+- Apple Intelligence Report Duration `Off`
+
 #### Users & Groups
 
 - Profile Pictures

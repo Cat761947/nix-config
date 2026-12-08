@@ -53,7 +53,7 @@
         AppleScrollerPagingBehavior = true;
       };
 
-      CustomUserPreferences.NSGlobalDomain.NSGlassDiffusionSetting = true;
+      CustomUserPreferences.NSGlobalDomain.NSGlassTintAmount = 0;
     };
 
     # Menu Bar
