@@ -4,6 +4,7 @@
       nil_ls = nil;
       lua_ls = lua-language-server;
       markdown_oxide = markdown-oxide;
+      rust_analyzer = rust-analyzer;
     };
   in {
     settings.lsp_servers =

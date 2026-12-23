@@ -2,6 +2,7 @@
   flake.wrappers.wrapper-neovim-treesitter = {pkgs, ...}: let
     treesitter-grammars = [
       "nix"
+      "rust"
 
       # These 4 below are required for Noice.nvim
       "vim"

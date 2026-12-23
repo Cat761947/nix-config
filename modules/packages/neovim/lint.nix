@@ -5,6 +5,10 @@
         pkg = markdownlint-cli2;
         data = ["markdownlint-cli2"];
       };
+      rust = {
+        pkg = null;
+        data = ["clippy"];
+      };
     };
   in {
     settings.linters = builtins.mapAttrs (_: value: value.data) linters;

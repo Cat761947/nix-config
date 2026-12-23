@@ -13,6 +13,10 @@
         pkg = prettier;
         data = ["prettier"];
       };
+      rust = {
+        pkg = null;
+        data = ["rustfmt"];
+      };
     };
   in {
     settings.formatters = builtins.mapAttrs (_: value: value.data) formatters;
