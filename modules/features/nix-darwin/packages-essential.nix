@@ -1,4 +1,4 @@
-{
+{self, ...}: {
   flake.modules.darwin.feature-packages-essential = {
     pkgs,
     config,
@@ -26,5 +26,6 @@
       }
     ];
     environment.variables.SSH_AUTH_SOCK = "${config.users.users.${config.system.primaryUser}.home}/.bitwarden-ssh-agent.sock";
+    home-manager.users.${config.system.primaryUser}.imports = [self.homeModules.feature-librewolf-config];
   };
 }

@@ -1,5 +1,5 @@
 {self, ...}: {
-  flake.homeModules.feature-ghostty-package-config = {config, ...}: let
+  flake.homeModules.feature-ghostty-config = {config, ...}: let
     envVar = varName:
       with config;
         if xdgDirectories.${varName} != null

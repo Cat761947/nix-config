@@ -1,5 +1,9 @@
 {self, ...}: {
-  flake.modules.darwin.feature-terminal-main = {pkgs, ...}: let
+  flake.modules.darwin.feature-terminal-main = {
+    pkgs,
+    config,
+    ...
+  }: let
     selfpkgs = self.packages.${pkgs.stdenv.hostPlatform.system};
   in {
     programs = {
@@ -10,5 +14,7 @@
     };
 
     environment.systemPackages = [selfpkgs.terminal-ghostty-main];
+
+    home-manager.users.${config.system.primaryUser}.imports = [self.homeModules.feature-ghostty-config];
   };
 }
