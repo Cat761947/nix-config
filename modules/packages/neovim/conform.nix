@@ -3,19 +3,19 @@
     formatters = with pkgs; {
       nix = {
         pkg = alejandra;
-        name = "alejandra";
+        data = ["nixfmt" "alejandra"];
       };
       lua = {
         pkg = stylua;
-        name = "stylua";
+        data = ["stylua"];
       };
       markdown = {
         pkg = prettier;
-        name = "prettier";
+        data = ["prettier"];
       };
     };
   in {
-    settings.formatters = builtins.mapAttrs (_: data: [data.name]) formatters;
+    settings.formatters = builtins.mapAttrs (_: value: value.data) formatters;
 
     specs.conform = {
       data = pkgs.vimPlugins.conform-nvim;
@@ -23,12 +23,8 @@
     };
 
     runtimePkgs =
-      map (data: {
-        prefix = true;
-        inherit data;
-      }) (lib.mapAttrsToList
-        (_: data: data.pkg)
-        formatters);
+      lib.mapAttrsToList (_: data: data.pkg)
+      (lib.filterAttrs (_: value: value.pkg != null) formatters);
   };
   perSystem.wrappers.packages.wrapper-neovim-conform = true;
 }

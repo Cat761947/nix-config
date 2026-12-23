@@ -1,13 +1,13 @@
 {lib, ...}: {
   flake.wrappers.wrapper-neovim-lint = {pkgs, ...}: let
-    linters = {
+    linters = with pkgs; {
       markdown = {
-        pkg = pkgs.markdownlint-cli2;
-        name = "markdownlint-cli2";
+        pkg = markdownlint-cli2;
+        data = ["markdownlint-cli2"];
       };
     };
   in {
-    settings.linters = builtins.mapAttrs (_: data: [data.name]) linters;
+    settings.linters = builtins.mapAttrs (_: value: value.data) linters;
 
     specs.lint = {
       data = pkgs.vimPlugins.nvim-lint;
@@ -15,12 +15,8 @@
     };
 
     runtimePkgs =
-      map (data: {
-        prefix = true;
-        inherit data;
-      }) (lib.mapAttrsToList
-        (_: data: data.pkg)
-        linters);
+      lib.mapAttrsToList (_: data: data.pkg)
+      (lib.filterAttrs (_: value: value.pkg != null) linters);
   };
   perSystem.wrappers.packages.wrapper-neovim-lint = true;
 }
