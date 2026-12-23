@@ -22,4 +22,5 @@
         (_: data: data.pkg)
         linters);
   };
+  perSystem.wrappers.packages.wrapper-neovim-lint = true;
 }

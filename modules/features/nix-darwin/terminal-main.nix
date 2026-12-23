@@ -1,6 +1,6 @@
 {self, ...}: {
-  flake.modules.darwin.feature-terminal-main = let
-    selfpkgs = self.packages.aarch64-darwin;
+  flake.modules.darwin.feature-terminal-main = {pkgs, ...}: let
+    selfpkgs = self.packages.${pkgs.stdenv.hostPlatform.system};
   in {
     programs = {
       zsh.enable = true;
