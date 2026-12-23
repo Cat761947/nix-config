@@ -26,11 +26,11 @@
         after = ["lz-n" "devicons"];
       };
 
-      noice = {
-        data = with pkgs.vimPlugins; [noice-nvim nvim-notify];
-        after = ["treesitter"];
-        config = "require('lua.plugins.noice')";
-      };
+      #noice = {
+      #  data = with pkgs.vimPlugins; [noice-nvim nvim-notify];
+      #  after = ["treesitter"];
+      #  config = "require('lua.plugins.noice')";
+      #};
 
       lualine = {
         data = pkgs.vimPlugins.lualine-nvim;
