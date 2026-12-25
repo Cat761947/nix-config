@@ -10,8 +10,6 @@ require("lz.n").load({
           style = "solid",
           enabled = true,
         },
-        harpoon = true,
-        noice = true,
         telescope = true,
         render_markdown = true,
       },

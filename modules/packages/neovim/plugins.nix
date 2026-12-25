@@ -26,28 +26,15 @@
         after = ["lz-n" "devicons"];
       };
 
-      #noice = {
-      #  data = with pkgs.vimPlugins; [noice-nvim nvim-notify];
-      #  after = ["treesitter"];
-      #  config = "require('lua.plugins.noice')";
-      #};
-
       lualine = {
         data = pkgs.vimPlugins.lualine-nvim;
-        after = ["devicons" "noice"];
+        after = ["devicons"];
         config = "require('lua.plugins.lualine')";
       };
 
       vim-tmux-navigator = {
         data = pkgs.vimPlugins.vim-tmux-navigator;
         config = "require('lua.plugins.vim-tmux-navigator')";
-        after = ["lz-n"];
-        lazy = true;
-      };
-
-      harpoon = {
-        data = pkgs.vimPlugins.harpoon2;
-        config = "require('lua.plugins.harpoon')";
         after = ["lz-n"];
         lazy = true;
       };

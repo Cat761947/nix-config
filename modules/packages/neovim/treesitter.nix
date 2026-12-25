@@ -4,17 +4,9 @@
       "nix"
       "rust"
 
-      # These 4 below are required for Noice.nvim
-      "vim"
-      "regex"
-      "lua"
-      "bash"
-
-      # These 2 below are required for Noice.nvim & render-markdown.nvim
+      # Required for render-markdown.nvim
       "markdown"
       "markdown-inline"
-
-      # These 3 below are required for render-markdown.nvim
       "html"
       "latex"
       "yaml"
