@@ -8,18 +8,18 @@ require("blink.cmp").setup({
   keymap = {
     preset = "none",
 
-    ["<C-j>"] = { "select_next" },
-    ["<C-k>"] = { "select_prev" },
+    ["<C-j>"] = { "select_next", "fallback" },
+    ["<C-k>"] = { "select_prev", "fallback" },
 
-    ["<C-l>"] = { "scroll_documentation_down", "scroll_signature_down" },
-    ["<C-h>"] = { "scroll_documentation_up", "scroll_signature_up" },
+    ["<C-l>"] = { "scroll_documentation_down", "scroll_signature_down", "fallback" },
+    ["<C-h>"] = { "scroll_documentation_up", "scroll_signature_up", "fallback" },
 
-    ["<C-space>"] = { "show", "select_and_accept" },
+    ["<C-space>"] = { "show", "select_and_accept", "fallback" },
 
-    ["<C-q>"] = { "cancel" },
+    ["<C-c>"] = { "cancel", "fallback" },
 
-    ["<C-d>"] = { "show", "show_documentation", "hide_documentation" },
-    ["<C-s>"] = { "show_signature", "hide_signature" },
+    ["<C-f>"] = { "show", "show_documentation", "hide_documentation", "fallback" },
+    ["<C-s>"] = { "show_signature", "hide_signature", "fallback" },
   },
 
   cmdline = {

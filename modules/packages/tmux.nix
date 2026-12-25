@@ -1,95 +1,80 @@
 {self, ...}: {
   flake.wrappers.tmux = {
     wlib,
-    pkgs,
     config,
+    pkgs,
     ...
   }: let
-    # The reason that I manually add TMP instead of using
-    # nixpkgs is because the tmux plugins in nixpkgs
-    # are outdated
-    tpmRepo = pkgs.fetchFromGitHub {
-      owner = "tmux-plugins";
-      repo = "tpm";
-      rev = "e261deb1b47614eed3400089ce7197dc68acc4eb";
-      hash = "sha256-oRKUZNyJYQXlkeQfbEYiltUEBpvdwn2SoEBWHVUNmrA=";
+    # nixpkgs catppuccin plugin is outdated
+    catppuccinPlugin = pkgs.fetchFromGitHub {
+      owner = "catppuccin";
+      repo = "tmux";
+      rev = "v2.3.2";
+      hash = "sha256-BIuMmx+UQR3pX692yRYQprpnSYxnusmydHUOVSnbTIU=";
     };
-
-    storePath = placeholder config.outputName;
-    pluginDirectory = "${config.xdgDirectories.XDG_DATA_HOME}/tmux/plugins";
   in {
     imports = with self.wrapperModules; [
-      wlib.modules.default
+      wlib.wrapperModules.tmux
       config-catppuccin-flavour
       config-xdg-directories
     ];
-    package = pkgs.tmux;
-    # This build command is used to replace the
-    # path where TPM searches for tmux.conf to
-    # the tmux.conf file located in the nix store
-    buildCommand.patchTPM = {
-      data =
-        "cp -r ${tpmRepo} ${storePath}/tpm && "
-        + "chmod +w ${storePath}/tpm/scripts/helpers/ && "
-        + "sed -i 's!\\\${XDG_CONFIG_HOME:-\\$HOME/.config}/tmux/tmux.conf!${config.constructFiles."tmux.conf".path}!' '${storePath}/tpm/scripts/helpers/plugin_functions.sh'";
-    };
-    constructFiles."tmux.conf" = {
-      relPath = "tmux.conf";
-      content = ''
-        set -g @plugin "tmux-plugins/tmux-battery"
-        set -g @plugin "catppuccin/tmux#v2.3.0"
-        set -g @plugin "christoomey/vim-tmux-navigator"
 
-        unbind C-b
-        set -g prefix C-a
-        bind-key C-a send-prefix
-
-        set -g base-index 1
-
-        set -g status-keys vi
-        set -g mode-keys vi
-
-        set -g focus-events on
-
-        bind-key h select-pane -L
-        bind-key j select-pane -D
-        bind-key k select-pane -U
-        bind-key l select-pane -R
-
-        set -g @catppuccin_flavor "${config.catppuccinFlavour}"
-        set -g @catppuccin_window_status_style "rounded"
-
-        run "${storePath}/tpm/tpm"
-
-        set -g status-right-length 100
-        set -g status-left-length 100
-        set -g status-left ""
-        set -g status-right "#{E:@catppuccin_status_application}"
-        set -ag status-right "#{E:@catppuccin_status_session}"
-        set -ag status-right "#{E:@catppuccin_status_uptime}"
-        set -agF status-right "#{E:@catppuccin_status_battery}"
-
-        run "${storePath}/tpm/tpm"
-      '';
-    };
-    flags."-f" = config.constructFiles."tmux.conf".path;
-    flagSeparator = "";
-    runShell = with config.xdgDirectories; [
-      "mkdir -p \"${pluginDirectory}\" ${
-        if XDG_RUNTIME_DIR == null
-        then ""
-        else "\"${XDG_RUNTIME_DIR}\""
-      }"
+    plugins = with pkgs.tmuxPlugins; [
+      {
+        name = "catppuccin";
+        plugin = catppuccinPlugin;
+        before = ["cpu" "battery"];
+        configBefore = ''
+          set -g @catppuccin_flavor "${config.catppuccinFlavour}"
+          set -g @catppuccin_window_status_style "rounded"
+        '';
+        configAfter = ''
+          set -g status-right-length 100
+          set -g status-left-length 100
+          set -g status-left ""
+          set -g status-right "#{E:@catppuccin_status_application}"
+          set -agF status-right "#{E:@catppuccin_status_cpu}"
+          set -agF status-right "#{E:@catppuccin_status_ram}"
+          set -ag status-right "#{E:@catppuccin_status_session}"
+          set -ag status-right "#{E:@catppuccin_status_uptime}"
+          set -agF status-right "#{E:@catppuccin_status_battery}"
+        '';
+      }
+      {
+        name = "battery";
+        plugin = battery;
+      }
+      {
+        name = "cpu";
+        plugin = cpu;
+      }
+      {
+        name = "vim-tmux-navigator";
+        plugin = vim-tmux-navigator;
+      }
     ];
-    env = {
-      TMUX_PLUGIN_MANAGER_PATH = {
-        data = pluginDirectory;
-        esc-fn = x: "\"${x}\"";
-      };
-      TMUX_TMPDIR = {
-        data = config.xdgDirectories.XDG_RUNTIME_DIR;
-        esc-fn = x: "\"${x}\"";
-      };
-    };
+
+    allowPassthrough = false;
+    clock24 = false;
+    mouse = false;
+    disableConfirmationPrompt = false;
+    modeKeys = "vi";
+    statusKeys = "vi";
+    prefix = "C-q";
+    secureSocket = true;
+
+    configBefore = ''
+      set-option -g status-position top
+
+      bind-key h select-pane -L
+      bind-key j select-pane -D
+      bind-key k select-pane -U
+      bind-key l select-pane -R
+    '';
+
+    runShell =
+      if (config.xdgDirectories.XDG_RUNTIME_DIR != null)
+      then ["mkdir -p ${config.xdgDirectories.XDG_RUNTIME_DIR}"]
+      else [];
   };
 }
